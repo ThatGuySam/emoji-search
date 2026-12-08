@@ -28,7 +28,7 @@ export function EmojiButton(props: {
       aria-label={`Copy ${name} emoji`}
       data-active={isActive || undefined}
       data-emoji-result=""
-      className="flex w-full items-center justify-center gap-1
+      className="flex h-full w-full flex-col items-center justify-start gap-2
       min-h-11 min-w-11 p-2 rounded-2xl border bg-secondary
       shadow-sm hover:shadow
       transition-[transform,box-shadow] duration-150
@@ -47,6 +47,9 @@ export function EmojiButton(props: {
         className="text-[clamp(22px,4.6vh,32px)] leading-none"
       >
         {char}
+      </span>
+      <span aria-hidden="true" className="emoji-name">
+        {name}
       </span>
     </button>
   )

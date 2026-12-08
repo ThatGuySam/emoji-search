@@ -125,6 +125,31 @@
   }
 }
 
+/* Reserve the name's space so revealing it never moves a copy target. */
+.emoji-name {
+  visibility: hidden;
+  min-height: 2.5em;
+  max-width: 100%;
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  font-weight: 400;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+
+button:hover > .emoji-name,
+button:focus-visible > .emoji-name,
+button[data-active='true'] > .emoji-name {
+  visibility: visible;
+}
+
+@media (hover: none) {
+  .emoji-name {
+    visibility: visible;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
