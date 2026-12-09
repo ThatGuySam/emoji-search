@@ -127,6 +127,7 @@
 
 .emoji-tooltip {
   position: fixed;
+  pointer-events: none;
   z-index: 100;
   width: max-content;
   max-width: min(240px, calc(100vw - 24px));
@@ -140,6 +141,7 @@
   line-height: 1.4;
   font-weight: 400;
   text-align: center;
+  text-transform: capitalize;
   overflow-wrap: anywhere;
 }
 

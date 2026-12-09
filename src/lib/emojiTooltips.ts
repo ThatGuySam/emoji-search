@@ -7,16 +7,10 @@ export function bindEmojiTooltips() {
   tooltip.hidden = true
   document.body.append(tooltip)
   let anchor: HTMLElement | null = null
-  let hideTimer: ReturnType<typeof setTimeout> | undefined
 
   const hide = () => {
-    clearTimeout(hideTimer)
     tooltip.hidden = true
     anchor = null
-  }
-  const scheduleHide = () => {
-    clearTimeout(hideTimer)
-    hideTimer = setTimeout(hide, 100)
   }
   const findButton = (target: EventTarget | null) =>
     target instanceof Element
@@ -24,7 +18,6 @@ export function bindEmojiTooltips() {
       : null
 
   const show = (button: HTMLElement) => {
-    clearTimeout(hideTimer)
     anchor = button
     tooltip.textContent = button.dataset.emojiTooltip ?? ''
     tooltip.hidden = false
@@ -42,18 +35,12 @@ export function bindEmojiTooltips() {
   }
   const onPointerOver = (event: PointerEvent) => {
     if (event.pointerType === 'touch') return
-    if (event.target === tooltip) {
-      clearTimeout(hideTimer)
-      return
-    }
     const button = findButton(event.target)
     if (button && button !== anchor) show(button)
-    else if (button) clearTimeout(hideTimer)
   }
   const onPointerOut = (event: PointerEvent) => {
-    if (event.relatedTarget === tooltip) return
     if (anchor && findButton(event.relatedTarget) === anchor) return
-    if (findButton(event.target) === anchor || event.target === tooltip) scheduleHide()
+    if (anchor && findButton(event.target) === anchor) hide()
   }
   const onFocusIn = (event: FocusEvent) => {
     const button = findButton(event.target)

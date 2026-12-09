@@ -13,3 +13,11 @@ Sam rejected the December 8 implementation: hidden inline names stretched every 
 - Live evidence: [recent hover](../verification/screenshots/floating-emoji-labels-2026-12-09/live-hover.png), [search hover](../verification/screenshots/floating-emoji-labels-2026-12-09/live-search.png), [touch](../verification/screenshots/floating-emoji-labels-2026-12-09/live-touch.png).
 
 Complete. The floating labels occupy no grid space; the original compact tile dimensions are restored. Astra approved the rendered visuals before deployment. All verification browsers and the local server have exited.
+
+## Follow-up: tile priority and capitalization
+
+Sam requested non-interactive labels so moving down to a tile beneath a label immediately switches the hovered emoji. Labels now ignore pointer events, and leaving a tile dismisses its label immediately. Display names use title-style capitalization through CSS; stored names are unchanged.
+
+Production build passed (`q4460`). Chromium verified (`q4466`) that the old tooltip overlap point hit-tests the tile beneath it, moving there immediately changes the name, and clicking there copies that lower tile. Capitalization is display-only, stored names stay unchanged, and quick-copy pages behave consistently.
+
+Next: push, deploy, and run live interaction checks plus the full repository post-deploy suite. No deployment attempted for this follow-up yet.
