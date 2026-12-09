@@ -26,7 +26,10 @@
     "seed:sqlite": "bun scripts/build-sqlite-db.ts",
     "fast-deploy": "astro build && pnpm dlx wrangler deploy",
     "deploy": "pnpm seed && pnpm fast-deploy",
-    "test:browser": "vitest"
+    "test:browser": "vitest",
+    "corners": "node tools/corners/cli.mjs",
+    "corners:fix": "node tools/corners/cli.mjs --write",
+    "build:corners": "PUBLIC_CORNER_PREVIEW=true astro build"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.3",
@@ -55,6 +58,7 @@
     "zod": "^4.0.17"
   },
   "devDependencies": {
+    "@astrojs/compiler": "3.0.1",
     "@lhci/cli": "^0.15.1",
     "@radix-ui/react-dialog": "^1.1.15",
     "@testing-library/dom": "^10.4.1",
@@ -75,8 +79,10 @@
     "lucide-react": "^0.542.0",
     "pa11y": "^9.1.1",
     "playwright": "^1.57.0",
+    "postcss": "8.5.9",
     "tailwind-merge": "^3.3.1",
     "tw-animate-css": "^1.3.7",
+    "typescript": "5.9.3",
     "vite-tsconfig-paths": "5.1.4",
     "vitest": "^4.0.16",
     "vitest-browser-react": "^2.0.2",

@@ -1,0 +1,574 @@
+{
+  "summary": {
+    "files": 65,
+    "changed": 0,
+    "errors": 40,
+    "info": 54
+  },
+  "results": [
+    {
+      "file": "src/components/App.tsx",
+      "line": 368,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/App.tsx",
+      "line": 391,
+      "kind": "info",
+      "message": "State-specific, important or partial corners; choose a corner group explicitly"
+    },
+    {
+      "file": "src/components/App.tsx",
+      "line": 391,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/components/Button.tsx",
+      "line": 29,
+      "kind": "info",
+      "message": "dynamic or unsupported class composition; left unchanged"
+    },
+    {
+      "file": "src/components/Button.tsx",
+      "line": 28,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/Button.tsx",
+      "line": 30,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/EmojiButton.tsx",
+      "line": 32,
+      "kind": "info",
+      "message": "Responsive, constrained or important dimensions; choose a corner group explicitly"
+    },
+    {
+      "file": "src/components/EmojiButton.tsx",
+      "line": 32,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/components/EmojiQuickCopy.astro",
+      "line": 23,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/components/EmojiQuickCopy.astro",
+      "line": 37,
+      "kind": "info",
+      "message": "Responsive, constrained or important dimensions; choose a corner group explicitly"
+    },
+    {
+      "file": "src/components/EmojiQuickCopy.astro",
+      "line": 37,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/components/EmojiQuickCopy.astro",
+      "line": 69,
+      "kind": "error",
+      "message": "Add CSS corner-shape"
+    },
+    {
+      "file": "src/components/EmojiQuickCopy.astro",
+      "line": 23,
+      "kind": "error",
+      "message": "Coordinate nearby child corners using the measured fit-children contract"
+    },
+    {
+      "file": "src/components/EmojiSearchView.tsx",
+      "line": 261,
+      "kind": "error",
+      "message": "Add [corner-shape:round]"
+    },
+    {
+      "file": "src/components/ErrorBoundary.tsx",
+      "line": 37,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/components/ErrorBoundary.tsx",
+      "line": 37,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/components/Input.tsx",
+      "line": 25,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/components/Input.tsx",
+      "line": 25,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/Sheet.tsx",
+      "line": 22,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/components/Sheet.tsx",
+      "line": 22,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/Welcome.astro",
+      "line": 102,
+      "kind": "error",
+      "message": "Add CSS corner-shape"
+    },
+    {
+      "file": "src/components/Welcome.astro",
+      "line": 143,
+      "kind": "error",
+      "message": "Add CSS corner-shape"
+    },
+    {
+      "file": "src/components/Welcome.astro",
+      "line": 153,
+      "kind": "error",
+      "message": "Add CSS corner-shape"
+    },
+    {
+      "file": "src/components/ui/button.tsx",
+      "line": 8,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/components/ui/button.tsx",
+      "line": 53,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/dialog.tsx",
+      "line": 40,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/dialog.tsx",
+      "line": 61,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/components/ui/dialog.tsx",
+      "line": 62,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/dialog.tsx",
+      "line": 70,
+      "kind": "info",
+      "message": "Responsive, constrained or important dimensions; choose a corner group explicitly"
+    },
+    {
+      "file": "src/components/ui/dialog.tsx",
+      "line": 70,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/components/ui/dialog.tsx",
+      "line": 85,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/dialog.tsx",
+      "line": 97,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/dialog.tsx",
+      "line": 111,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/dialog.tsx",
+      "line": 124,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/input.tsx",
+      "line": 11,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/components/ui/input.tsx",
+      "line": 14,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/sheet.tsx",
+      "line": 40,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/sheet.tsx",
+      "line": 70,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/sheet.tsx",
+      "line": 75,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/components/ui/sheet.tsx",
+      "line": 75,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/components/ui/sheet.tsx",
+      "line": 88,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/sheet.tsx",
+      "line": 98,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/sheet.tsx",
+      "line": 111,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/sheet.tsx",
+      "line": 124,
+      "kind": "info",
+      "message": "Unresolved class composition; check caller/shared defaults if it sets a radius"
+    },
+    {
+      "file": "src/components/ui/sonner.tsx",
+      "line": 12,
+      "kind": "info",
+      "message": "Dynamic inline style; left unchanged"
+    },
+    {
+      "file": "src/layouts/Layout.astro",
+      "line": 226,
+      "kind": "info",
+      "message": "CSS radius with overrides, dynamic value, possible circle or animation; left unchanged"
+    },
+    {
+      "file": "src/layouts/Layout.astro",
+      "line": 241,
+      "kind": "info",
+      "message": "CSS radius with overrides, dynamic value, possible circle or animation; left unchanged"
+    },
+    {
+      "file": "src/layouts/Layout.astro",
+      "line": 266,
+      "kind": "info",
+      "message": "CSS radius with overrides, dynamic value, possible circle or animation; left unchanged"
+    },
+    {
+      "file": "src/layouts/Layout.astro",
+      "line": 292,
+      "kind": "error",
+      "message": "Add CSS corner-shape"
+    },
+    {
+      "file": "src/layouts/Layout.astro",
+      "line": 305,
+      "kind": "error",
+      "message": "Add CSS corner-shape"
+    },
+    {
+      "file": "src/pages/about.astro",
+      "line": 24,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/about.astro",
+      "line": 24,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/about.astro",
+      "line": 33,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/about.astro",
+      "line": 33,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/about.astro",
+      "line": 42,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/about.astro",
+      "line": 42,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/about.astro",
+      "line": 46,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/about.astro",
+      "line": 46,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/about.astro",
+      "line": 52,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/about.astro",
+      "line": 52,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/emoji-for/[locale]/[slug].astro",
+      "line": 149,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/emoji-for/[locale]/[slug].astro",
+      "line": 149,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/emoji-for/[locale]/[slug].astro",
+      "line": 155,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/emoji-for/[locale]/[slug].astro",
+      "line": 155,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/emoji-for/[locale]/[slug].astro",
+      "line": 170,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/emoji-for/[locale]/[slug].astro",
+      "line": 170,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/emoji-for/[locale]/index.astro",
+      "line": 77,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/emoji-for/[locale]/index.astro",
+      "line": 77,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/emoji-for/[slug].astro",
+      "line": 118,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/emoji-for/[slug].astro",
+      "line": 118,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/emoji-for/[slug].astro",
+      "line": 125,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/emoji-for/[slug].astro",
+      "line": 125,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/emoji-for/[slug].astro",
+      "line": 140,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/emoji-for/[slug].astro",
+      "line": 140,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/emoji-for/index.astro",
+      "line": 51,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/emoji-for/index.astro",
+      "line": 51,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/emoji-for/index.astro",
+      "line": 77,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/emoji-for/index.astro",
+      "line": 77,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/ios/[slug].astro",
+      "line": 79,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/ios/[slug].astro",
+      "line": 79,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/ios/[slug].astro",
+      "line": 83,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/ios/[slug].astro",
+      "line": 83,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/ios/[slug].astro",
+      "line": 89,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/ios/[slug].astro",
+      "line": 89,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/ios/[slug].astro",
+      "line": 104,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/ios/[slug].astro",
+      "line": 104,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/pages/ios/index.astro",
+      "line": 36,
+      "kind": "info",
+      "message": "Rendered dimensions are unknown; shared defaults or an explicit corner group apply"
+    },
+    {
+      "file": "src/pages/ios/index.astro",
+      "line": 36,
+      "kind": "error",
+      "message": "Add [corner-shape:squircle]"
+    },
+    {
+      "file": "src/styles/corners-local.css",
+      "line": 20,
+      "kind": "info",
+      "message": "CSS radius with overrides, dynamic value, possible circle or animation; left unchanged"
+    },
+    {
+      "file": "src/styles/corners-local.css",
+      "line": 24,
+      "kind": "error",
+      "message": "Add CSS corner-shape"
+    },
+    {
+      "file": "src/styles/corners-local.css",
+      "line": 28,
+      "kind": "info",
+      "message": "CSS radius with overrides, dynamic value, possible circle or animation; left unchanged"
+    },
+    {
+      "file": "src/styles/corners-local.css",
+      "line": 40,
+      "kind": "info",
+      "message": "CSS radius with overrides, dynamic value, possible circle or animation; left unchanged"
+    },
+    {
+      "file": "src/styles/corners-local.css",
+      "line": 47,
+      "kind": "info",
+      "message": "CSS radius with overrides, dynamic value, possible circle or animation; left unchanged"
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 128,
+      "kind": "error",
+      "message": "Add CSS corner-shape"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "groups": {
+    "square": {
+      "radius": "50%",
+      "shape": "superellipse(2.321928094887362)"
+    },
+    "rectangle": {
+      "radius": "1.5rem",
+      "shape": "superellipse(1.3)"
+    },
+    "pill": {
+      "radius": "9999px",
+      "shape": "superellipse(1.2)"
+    }
+  },
+  "rectangleSizing": "expressive"
+}

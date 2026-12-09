@@ -1,0 +1,48 @@
+/* Local-only house profile, selected in Roof Neighbor. */
+html[data-corner-profile='local'] :is(
+  [data-emoji-tooltip],
+  [data-slot='button'],
+  [data-slot='input'],
+  .emoji-tooltip,
+  .corner-rectangle,
+  .site-top-nav__inner,
+  .site-top-nav__brand,
+  .site-top-nav__search,
+  .site-top-nav__link,
+  .site-top-nav__shortcut
+) {
+  corner-shape: var(--fetchmoji-corner-rectangle);
+}
+
+html[data-corner-profile='local'] :is([data-slot='input'], [data-slot='button']) {
+  border-radius: var(--fetchmoji-measured-radius, min(var(--fetchmoji-radius-rectangle), 24px));
+}
+
+html[data-corner-profile='local'] [data-emoji-tooltip] {
+  border-radius: 25%;
+}
+
+html[data-corner-profile='local'] :is(
+  [data-slot='button'].rounded-full,
+  .site-top-nav__inner,
+  .site-top-nav__brand,
+  .site-top-nav__search,
+  .site-top-nav__link
+) {
+  border-radius: var(--fetchmoji-radius-pill);
+  corner-shape: var(--fetchmoji-corner-pill);
+}
+
+@supports (corner-shape: squircle) {
+  html[data-corner-profile='local'] [data-emoji-tooltip] {
+    border-radius: var(--fetchmoji-radius-square);
+    corner-shape: var(--fetchmoji-corner-square);
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-corner-profile='local'] .site-top-nav__inner {
+    border-radius: 24px;
+    corner-shape: var(--fetchmoji-corner-rectangle);
+  }
+}

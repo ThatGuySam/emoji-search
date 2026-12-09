@@ -1,11 +1,14 @@
 ---
 import '../styles/global.css';
+import '../styles/corners-local.css';
+import cornerPolicy from '../../corners.config.json';
 import {
 	SITE_META,
 	buildPageMeta,
 	normalizePath,
 } from '../lib/siteMeta';
 
+const cornerPreview = import.meta.env.DEV || import.meta.env.PUBLIC_CORNER_PREVIEW === 'true';
 const pathname = Astro.url.pathname;
 const isHomePage = pathname === '/';
 const primaryNavLinks = [
@@ -58,7 +61,7 @@ const alternates = (props.alternates ?? []).map(
 );
 ---
 <!doctype html>
-<html lang={props.lang ?? 'en'} class="dark">
+<html data-corner-profile={cornerPreview ? 'local' : undefined} lang={props.lang ?? 'en'} class="dark">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -92,6 +95,14 @@ const alternates = (props.alternates ?? []).map(
 		<meta name="twitter:card" content="summary" />
 		<meta name="twitter:title" content={meta.title} />
 		<meta name="twitter:description" content={meta.description} />
+		<style is:global define:vars={{
+			'fetchmoji-corner-square': cornerPolicy.groups.square.shape,
+			'fetchmoji-radius-square': cornerPolicy.groups.square.radius,
+			'fetchmoji-radius-rectangle': cornerPolicy.groups.rectangle.radius,
+			'fetchmoji-radius-pill': cornerPolicy.groups.pill.radius,
+			'fetchmoji-corner-rectangle': cornerPolicy.groups.rectangle.shape,
+			'fetchmoji-corner-pill': cornerPolicy.groups.pill.shape,
+		}}></style>
 	</head>
 	<body>
 		<header class="site-top-nav" data-top-nav>
@@ -134,6 +145,10 @@ const alternates = (props.alternates ?? []).map(
 			</div>
 		</header>
 		<slot />
+		<script>
+			import { installLocalCorners } from '../lib/localCorners.js';
+			installLocalCorners();
+		</script>
 		<script is:inline>
 			(() => {
 				const openHomeSearch = () => {
