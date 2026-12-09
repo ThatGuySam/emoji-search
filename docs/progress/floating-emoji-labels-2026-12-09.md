@@ -20,4 +20,6 @@ Sam requested non-interactive labels so moving down to a tile beneath a label im
 
 Production build passed (`q4460`). Chromium verified (`q4466`) that the old tooltip overlap point hit-tests the tile beneath it, moving there immediately changes the name, and clicking there copies that lower tile. Capitalization is display-only, stored names stay unchanged, and quick-copy pages behave consistently.
 
-Next: push, deploy, and run live interaction checks plus the full repository post-deploy suite. No deployment attempted for this follow-up yet.
+Pushed in `98212f8`. Deployed production version `eb4247e3-a22a-4467-be99-2c3e579c202b` (`q4469`). The exact pointer-through/next-tile/copy/capitalization checks and full repository desktop/mobile post-deploy suite passed on https://fetchmoji.com (`q4470`).
+
+Complete. Evidence: [capitalized name](../verification/screenshots/tooltip-polish-2026-12-09/live-capitalized.png), [hover switched to the tile below](../verification/screenshots/tooltip-polish-2026-12-09/live-next-tile.png).
