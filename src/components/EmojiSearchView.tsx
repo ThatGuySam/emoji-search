@@ -9,6 +9,7 @@ import {
 import { promotedSearches } from '../data/promotedSearches'
 
 import type { RecentEmoji } from '@/lib/recentEmojis'
+import { bindEmojiTooltips } from '@/lib/emojiTooltips'
 
 import { Button } from './Button'
 import { Input } from './Input'
@@ -65,6 +66,7 @@ export function EmojiSearchView(props: EmojiSearchViewProps) {
     onActiveIndexChange,
   } = props
   const [spacerHeight, setSpacerHeight] = useState(0)
+  useEffect(bindEmojiTooltips, [])
   const headerRef = useRef<HTMLElement | null>(null)
   const hasQuery = query.trim().length > 0
   const showResultsMeta =

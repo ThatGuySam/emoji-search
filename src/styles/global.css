@@ -125,29 +125,22 @@
   }
 }
 
-/* Reserve the name's space so revealing it never moves a copy target. */
-.emoji-name {
-  visibility: hidden;
-  min-height: 2.5em;
-  max-width: 100%;
-  font-size: 0.6875rem;
-  line-height: 1.25;
+.emoji-tooltip {
+  position: fixed;
+  z-index: 100;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 24px));
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 24%);
+  font-size: 12px;
+  line-height: 1.4;
   font-weight: 400;
   text-align: center;
   overflow-wrap: anywhere;
-  color: var(--foreground);
-}
-
-button:hover > .emoji-name,
-button:focus-visible > .emoji-name,
-button[data-active='true'] > .emoji-name {
-  visibility: visible;
-}
-
-@media (hover: none) {
-  .emoji-name {
-    visibility: visible;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

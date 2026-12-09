@@ -34,14 +34,14 @@ const items = [...new Set(emojis)].map((emoji) => ({
 				items.map((item) => (
 					<button
 						type="button"
-						class="flex min-h-20 flex-col items-center justify-start gap-2 p-3 rounded-[1.35rem] border border-border bg-secondary/80 text-[clamp(2rem,9vw,3rem)] leading-none shadow-sm transition hover:border-primary/40 hover:bg-secondary active:scale-[0.98]"
+						class="flex min-h-20 items-center justify-center rounded-[1.35rem] border border-border bg-secondary/80 text-[clamp(2rem,9vw,3rem)] leading-none shadow-sm transition hover:border-primary/40 hover:bg-secondary active:scale-[0.98]"
 						data-copy-emoji={item.emoji}
 						data-copy-name={item.name}
+						data-emoji-tooltip={item.name}
 						data-quick-copy-button
 						aria-label={`Copy ${item.name} emoji`}
 					>
 						<span aria-hidden="true">{item.emoji}</span>
-						<span aria-hidden="true" class="emoji-name">{item.name}</span>
 					</button>
 				))
 			}
@@ -59,8 +59,10 @@ const items = [...new Set(emojis)].map((emoji) => ({
 
 <script>
 	import { bindEmojiCopySurface } from '../lib/emojiCopySurface'
+	import { bindEmojiTooltips } from '../lib/emojiTooltips'
 
 	bindEmojiCopySurface()
+	bindEmojiTooltips()
 </script>
 
 <style>

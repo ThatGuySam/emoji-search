@@ -1,5 +1,7 @@
 # Emoji hover names
 
+Superseded: Sam rejected this layout on December 9 because reserved name space stretched the buttons. See [floating emoji labels](floating-emoji-labels-2026-12-09.md) for the correction and Astra visual review.
+
 Request: show each emoji's name directly below it before copying on fetchmoji.com.
 
 - Added names below search results, recently used emojis, and intent-page quick-copy emojis.
