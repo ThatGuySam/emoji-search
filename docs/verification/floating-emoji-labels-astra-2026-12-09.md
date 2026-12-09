@@ -10,4 +10,4 @@ The implementation and `q4407` log support keyboard focus, Escape dismissal, key
 
 **Screenshots opened with `view_image`** — `local-rest.png`, `local-hover.png`, `local-long-name.png`, `local-narrow-hover.png`, `local-search.png`, `local-quick-copy.png`, and `local-touch.png`. I also opened the prior `live-search.png` for comparison.
 
-Follow-up: the local touch capture initially lacked model-proxy forwarding. The verification harness was corrected, all interaction checks passed again in `q4411`, and the refreshed touch screenshot has no model-load error. This was a local capture setup issue. Production touch search will also be covered by the repository post-deploy checks.
+Follow-up: the local touch capture initially lacked model-proxy forwarding. The verification harness was corrected, all interaction checks passed again in `q4411`, and the refreshed touch screenshot has no model-load error. This was a local capture setup issue. Production touch search subsequently passed the repository’s full post-deploy checks in `q4417`; the live capture is `screenshots/floating-emoji-labels-2026-12-09/live-touch.png`.
