@@ -1,5 +1,6 @@
 import {
   useState,
+  useMemo,
   useEffect,
   useRef,
 } from "react";
@@ -12,6 +13,7 @@ import {
   R2_TAR_URL,
   SQLITE_DB_URL,
 } from "@/constants";
+import { instantEmoji, appendSemantic } from "@/utils/instantEmoji";
 import { Button } from "@/components/Button";
 import { EmojiSearchView } from "@/components/EmojiSearchView";
 import {
@@ -57,8 +59,9 @@ export function App() {
   const [recentEmojis, setRecentEmojis] = useState<
     RecentEmoji[]
   >([]);
-  const [recentEmojisReady, setRecentEmojisReady] =
-    useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const [failedCopy, setFailedCopy] = useState<RecentEmoji | null>(null);
+  const copyId = useRef(0);
   const searchConfig = resolveSearchConfig();
 
   // Log cross-origin isolation status on mount
@@ -76,7 +79,7 @@ export function App() {
   useEffect(() => {
     const syncRecentEmojis = () => {
       setRecentEmojis(loadRecentEmojis());
-      setRecentEmojisReady(true);
+
     };
     const handleStorage = (event: StorageEvent) => {
       if (event.key === RECENT_EMOJIS_STORAGE_KEY) {
@@ -112,6 +115,7 @@ export function App() {
     matched,
     isSearching,
     classify,
+    retry,
     backendError,
     searchError,
   } = useEmojiSearch({
@@ -122,22 +126,20 @@ export function App() {
   /**
    * Copy the selected emoji and show a toast.
    */
-  const onCopy = (options: { char: string; name: string }) => {
+  const onCopy = async (options: { char: string; name: string }) => {
     const { char, name } = options;
-    void copyEmojiToClipboard(char).then((copied) => {
-      if (!copied) {
-        return;
-      }
-
-      setRecentEmojis((current) => {
-        const next = addRecentEmoji(current, {
-          char,
-          name,
-        });
-
-        return saveRecentEmojis(next);
-      });
-    });
+    const id = ++copyId.current;
+    setFailedCopy(null);
+    setToast(null);
+    const copied = await copyEmojiToClipboard(char);
+    if (id !== copyId.current) return;
+    if (!copied) {
+      setFailedCopy(options);
+      return;
+    }
+    setRecentEmojis((current) =>
+      saveRecentEmojis(addRecentEmoji(current, options))
+    );
     setToast(buildEmojiCopyMessage({
       char,
       name,
@@ -151,40 +153,60 @@ export function App() {
   };
 
   const hasQuery = query.trim().length > 0;
-  const searchResults = matched ?? [];
-  const results =
-    hasQuery && !isSearching
-      ? mergeRecentEmojiResults(
-          searchResults,
-          recentEmojis,
-        )
-      : searchResults;
-  const isCentered =
-    recentEmojisReady &&
-    !hasQuery &&
-    results.length === 0 &&
-    recentEmojis.length === 0;
+  const local = useMemo(() => instantEmoji(query), [query]);
+  const results = appendSemantic(local, isSearching || searchError
+    ? [] : mergeRecentEmojiResults(matched ?? [], recentEmojis));
+  const updateQuery = (next: string) => {
+    setQuery(next);
+    classify(next);
+    setFailedCopy(null);
+  };
   return (
     <>
+      <div onKeyDown={(event) => {
+        if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey || event.nativeEvent.isComposing) return;
+        if (event.target === searchInputRef.current && event.key === "ArrowDown") {
+          const first = event.currentTarget.querySelector<HTMLButtonElement>("[data-emoji-result]");
+          if (first) {
+            event.preventDefault();
+            first.focus();
+          }
+          return;
+        }
+        if (!(event.target instanceof HTMLButtonElement) || !event.target.hasAttribute("data-emoji-result")) return;
+        const grid = event.target.closest("ul");
+        if (!grid) return;
+        if (event.key === "Escape") {
+          searchInputRef.current?.focus();
+          return;
+        }
+        if (!event.key.startsWith("Arrow")) return;
+        const buttons = Array.from(grid.querySelectorAll("button"));
+        const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+        const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns };
+        const next = buttons.indexOf(event.target) + delta[event.key as keyof typeof delta];
+        event.preventDefault();
+        if (next < 0 && event.key === "ArrowUp") searchInputRef.current?.focus();
+        else buttons[next]?.focus();
+      }}>
       <EmojiSearchView
         query={query}
         results={results}
         recentEmojis={recentEmojis}
         isSearching={isSearching}
         backendError={backendError}
-        searchError={searchError}
-        isCentered={isCentered}
-        onQueryChange={(next) => {
-          setQuery(next);
-          classify(next);
-        }}
+        searchInputRef={searchInputRef}
+        searchError={hasQuery && searchError && !isSearching
+          ? "Search by meaning is unavailable." : null}
+        onRetry={() => retry(query)}
+        onQueryChange={updateQuery}
         onClear={() => {
-          setQuery("");
-          classify("");
+          updateQuery("");
+          searchInputRef.current?.focus();
         }}
         onChip={(chip) => {
-          setQuery(chip);
-          classify(chip);
+          updateQuery(chip);
+          searchInputRef.current?.focus();
         }}
         onPick={onCopy}
         onMenu={(emoji) => setSheet({
@@ -194,14 +216,25 @@ export function App() {
         })}
       />
 
+      </div>
       <CopyToast toast={toast} />
+      {failedCopy && (
+        <div className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 flex items-center gap-3 rounded-2xl border bg-popover p-3 shadow-lg w-max max-w-[95vw] [corner-shape:squircle]">
+          <span role="status">Couldn’t copy. Select <strong className="select-all">{failedCopy.char}</strong> or retry.</span>
+          <Button onClick={() => onCopy(failedCopy)}>Retry</Button>
+          <button aria-label="Dismiss copy error" className="size-11" onClick={() => setFailedCopy(null)}>✕</button>
+        </div>
+      )}
 
       <EmojiSheet
         sheet={sheet}
-        onCopy={() => onCopy({
+        onCopy={() => {
+          setSheet(s => ({...s, open:false}));
+          void onCopy({
           char: sheet.char,
           name: sheet.name,
-        })}
+          });
+        }}
         onClose={() => setSheet(s=>({...s, open:false}))}
         onOpenChange={(o) => setSheet(s => ({...s, open:o}))}
       />
@@ -229,6 +262,8 @@ function useEmojiSearch(options: {
   searchConfig: SearchConfig
 }) {
   const { noCache, searchConfig } = options;
+  const [attempt, setAttempt] = useState(0);
+  const latestQuery = useRef("");
   const coreRef = useRef<EmojiSearchCore | null>(null);
 
   // State synced from core
@@ -312,6 +347,7 @@ function useEmojiSearch(options: {
     const core = new EmojiSearchCore({
       deps,
       onStateChange: () => {
+        if (cancelled) return;
         // Sync core state to React state
         setState((prev) => ({
           ...prev,
@@ -325,6 +361,7 @@ function useEmojiSearch(options: {
 
     // Initialize (loads DB + preloads model)
     core.initialize({ noCache });
+    if (latestQuery.current) core.classify(latestQuery.current, { noCache });
 
     return () => {
       cancelled = true;
@@ -335,12 +372,14 @@ function useEmojiSearch(options: {
     noCache,
     searchConfig.backend,
     searchConfig.strictBackend,
+    attempt,
   ]);
 
   /**
    * Trigger a search query.
    */
   const classify = (text: string) => {
+    latestQuery.current = text;
     coreRef.current?.classify(text, { noCache });
   };
 
@@ -351,6 +390,10 @@ function useEmojiSearch(options: {
     backendError: state.backendError,
     searchError: state.searchError,
     classify,
+    retry: (query: string) => {
+      latestQuery.current = query;
+      setAttempt(value => value + 1);
+    },
   };
 }
 
@@ -365,7 +408,7 @@ function CopyToast(props: { toast: string | null }) {
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className={`fixed left-1/2 -translate-x-1/2
+      className={`pointer-events-none fixed left-1/2 -translate-x-1/2
         bottom-[calc(env(safe-area-inset-bottom)+16px)]
         rounded-2xl border bg-background px-4 py-3 shadow-xl
         transition ${toast ? "opacity-100" : "opacity-0 translate-y-2"}`}
@@ -388,7 +431,7 @@ function EmojiSheet(props: {
   const { sheet, onCopy, onClose, onOpenChange } = props;
   return (
     <Sheet open={sheet.open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="rounded-t-3xl">
+      <SheetContent side="bottom" className="rounded-t-3xl [corner-shape:squircle]">
         <SheetHeader>
           <div className="flex items-center gap-3">
             <div
