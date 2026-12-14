@@ -105,7 +105,7 @@ const alternates = (props.alternates ?? []).map(
 		}}></style>
 	</head>
 	<body>
-		<header class="site-top-nav" data-top-nav>
+		<header class="site-top-nav" data-top-nav data-home={isHomePage ? "true" : undefined}>
 			<div class="site-top-nav__inner">
 				<a class="site-top-nav__brand" href="/">
 					<span aria-hidden="true">🔎</span>
@@ -295,19 +295,29 @@ const alternates = (props.alternates ?? []).map(
 	.site-top-nav__shortcut {
 		font-size: 0.72rem;
 		padding: 0.2rem 0.35rem;
-		border-radius: 0.4rem;
+		border-radius: 0.4rem; corner-shape: squircle;
 		border: 1px solid color-mix(in oklch, var(--border) 95%, transparent);
 		background: color-mix(in oklch, var(--muted) 92%, black 8%);
 	}
 
 	@media (max-width: 768px) {
+		.site-top-nav[data-home] .site-top-nav__search {
+			display: none;
+		}
+		.site-top-nav[data-home] :is(.site-top-nav__inner, .site-top-nav__links) {
+			gap: 0.2rem;
+		}
+		.site-top-nav[data-home] .site-top-nav__link {
+			padding-inline: 0.45rem;
+		}
+
 		.site-top-nav {
 			padding-inline: 0.75rem;
 		}
 
 		.site-top-nav__inner {
 			gap: 0.55rem;
-			border-radius: 1.35rem;
+			border-radius: 1.35rem; corner-shape: squircle;
 		}
 
 		.site-top-nav__brand,

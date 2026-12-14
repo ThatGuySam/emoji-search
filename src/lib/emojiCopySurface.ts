@@ -20,6 +20,7 @@ function bindRoot(root: HTMLElement) {
   )
   let toastTimer: number | null = null
 
+  let attempt = 0
   root.addEventListener('click', async (event) => {
     const target = event.target
     if (!(target instanceof HTMLElement)) {
@@ -39,8 +40,10 @@ function bindRoot(root: HTMLElement) {
       return
     }
 
+    const id = ++attempt
     const copied = await copyEmojiToClipboard(char)
 
+    if (id !== attempt) return
     if (copied) {
       recordRecentEmoji({ char, name })
     }
@@ -49,15 +52,34 @@ function bindRoot(root: HTMLElement) {
       return
     }
 
+    if (toastTimer != null) window.clearTimeout(toastTimer)
+    toast.dataset.active = 'true'
+    toast.style.pointerEvents = copied ? 'none' : 'auto'
+    if (!copied) {
+      const glyph = document.createElement('strong')
+      glyph.textContent = char
+      glyph.style.userSelect = 'all'
+      const retry = document.createElement('button')
+      retry.textContent = 'Retry'
+      retry.className = 'underline p-2'
+      retry.onclick = () => button.click()
+      const dismiss = document.createElement('button')
+      dismiss.textContent = 'Close'
+      dismiss.className = 'p-2'
+      dismiss.onclick = () => {
+        toast.replaceChildren()
+        toast.dataset.active = 'false'
+        toast.style.pointerEvents = 'none'
+        button.focus()
+      }
+      toast.replaceChildren('Couldn’t copy ', glyph, ' ', retry, dismiss)
+      return
+    }
     toast.textContent = buildEmojiCopyMessage({
       char,
       name,
     })
-    toast.dataset.active = 'true'
 
-    if (toastTimer != null) {
-      window.clearTimeout(toastTimer)
-    }
 
     toastTimer = window.setTimeout(() => {
       toast.dataset.active = 'false'

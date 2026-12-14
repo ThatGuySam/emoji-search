@@ -32,6 +32,7 @@ export type EmojiSearchViewProps = {
   selectedIndex?: number | null
   searchInputRef?: RefObject<HTMLInputElement | null>
   onQueryChange: (next: string) => void
+  onRetry?: () => void
   onClear: () => void
   onChip: (chip: string) => void
   onPick: (emoji: EmojiValue) => void
@@ -58,6 +59,7 @@ export function EmojiSearchView(props: EmojiSearchViewProps) {
     selectedIndex,
     searchInputRef,
     onQueryChange,
+    onRetry,
     onClear,
     onChip,
     onPick,
@@ -115,7 +117,6 @@ export function EmojiSearchView(props: EmojiSearchViewProps) {
       >
         <SearchHeader
           query={query}
-          showSpinner={isSearching}
           selectedIndex={selectedIndex}
           inputRef={searchInputRef}
           onChange={onQueryChange}
@@ -137,21 +138,15 @@ export function EmojiSearchView(props: EmojiSearchViewProps) {
         {showResultsMeta ? (
           <h2 className="text-sm font-medium text-muted-foreground mb-2">
             Results
+            <span role="status" className="ml-2 text-xs font-normal">
+              {isSearching ? (results.length ? 'Finding more…' : 'Searching…') : ''}
+            </span>
             {backendError ? (
-              <span className="ml-2 text-xs font-normal text-amber-700">
+              <span className="ml-2 text-xs font-normal text-amber-700 dark:text-amber-300">
                 fallback
               </span>
             ) : null}
           </h2>
-        ) : null}
-        {searchError ? (
-          <p
-            role="status"
-            aria-live="polite"
-            className="mb-3 text-sm text-amber-700"
-          >
-            {searchError}
-          </p>
         ) : null}
         <ResultGrid
           results={results}
@@ -160,10 +155,16 @@ export function EmojiSearchView(props: EmojiSearchViewProps) {
           onCopy={onPick}
           onMenu={onMenu}
         />
-        {isSearching ? (
-          <div className="sr-only" aria-live="polite">
-            Loading...
-          </div>
+
+        {searchError ? (
+          <p
+            role="status"
+            aria-live="polite"
+            className="mt-3 text-sm text-amber-700 dark:text-amber-300"
+          >
+            {searchError}{' '}
+            {onRetry && <button className="underline p-2" onClick={onRetry}>Retry</button>}
+          </p>
         ) : null}
       </main>
     </div>
@@ -172,7 +173,6 @@ export function EmojiSearchView(props: EmojiSearchViewProps) {
 
 function SearchHeader(props: {
   query: string
-  showSpinner: boolean
   selectedIndex?: number | null
   inputRef?: RefObject<HTMLInputElement | null>
   onChange: (next: string) => void
@@ -182,7 +182,6 @@ function SearchHeader(props: {
 }) {
   const {
     query,
-    showSpinner,
     selectedIndex,
     inputRef: externalInputRef,
     onChange,
@@ -213,7 +212,7 @@ function SearchHeader(props: {
 
   return (
     <>
-      <label className="flex items-center gap-2 whitespace-nowrap">
+      <div className="flex items-center gap-2 whitespace-nowrap">
         <Input
           ref={inputRef}
           placeholder="Search emojis by meaning… try shout, attach, celebrate"
@@ -239,16 +238,7 @@ function SearchHeader(props: {
         >
           ✕
         </Button>
-        {showSpinner ? (
-          <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <span
-              aria-hidden="true"
-              className="inline-block h-4 w-4 rounded-full border-2 border-current border-t-transparent animate-spin"
-            />
-            <span>Searching…</span>
-          </span>
-        ) : null}
-      </label>
+      </div>
       <div
         className="mt-2 flex flex-wrap gap-2"
         aria-live="polite"
@@ -258,7 +248,7 @@ function SearchHeader(props: {
             key={chip}
             size="sm"
             variant="outline"
-            className="rounded-full"
+            className="rounded-full [corner-shape:round]"
             onClick={() => onChip(chip)}
           >
             {chip}

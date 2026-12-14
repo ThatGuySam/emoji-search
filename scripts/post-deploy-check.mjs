@@ -158,12 +158,11 @@ async function assertSearchSettles(
   })
 
   await page
-    .getByText('Searching…')
+    .getByText(/^(Searching|Finding more)…$/)
     .waitFor({
       state: 'hidden',
       timeout: 30000,
     })
-    .catch(() => {})
 
   assert.ok(
     (await resultButtons.count()) >= 1,
@@ -441,6 +440,7 @@ async function main() {
   })
 
   const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH,
     headless: true,
   })
 

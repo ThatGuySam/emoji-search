@@ -8,7 +8,7 @@ export async function copyEmojiToClipboard(
     copied = true
   } catch {}
 
-  if (navigator.vibrate) {
+  if (copied && navigator.vibrate) {
     navigator.vibrate(10)
   }
 
