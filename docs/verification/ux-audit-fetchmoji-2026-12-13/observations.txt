@@ -1,0 +1,337 @@
+false {
+  active: 'INPUT',
+  search: 488.671875,
+  nav: 78,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '⌘K\n' +
+    '✕\n' +
+    'shout\n' +
+    'attach\n' +
+    'copy\n' +
+    'celebrate\n' +
+    'secure\n' +
+    'awkward silence\n' +
+    'Emoji search'
+}
+typing {
+  active: 'INPUT',
+  search: 146.296875,
+  nav: 78,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '⌘K\n' +
+    '✕\n' +
+    'Searching…\n' +
+    'Emoji search\n' +
+    'Results\n' +
+    'Loading...'
+}
+elapsed 5544 {
+  active: 'INPUT',
+  search: 101.671875,
+  nav: 78,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '⌘K\n' +
+    '✕\n' +
+    'Emoji search\n' +
+    'Results\n' +
+    '📎\n' +
+    '🩹\n' +
+    '🖇️\n' +
+    '🎗️\n' +
+    '📌\n' +
+    '🎀\n' +
+    '🪑\n' +
+    '🪢\n' +
+    '🩼\n' +
+    '🫵\n' +
+    '👥\n' +
+    '🧦\n' +
+    '🖐️\n' +
+    '🚧\n' +
+    '🤕\n' +
+    '🚩\n' +
+    '👝\n' +
+    '🫱\n' +
+    '🤲\n' +
+    '🔗'
+}
+keyboard {
+  active: 'INPUT',
+  search: 101.671875,
+  nav: 78,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '⌘K\n' +
+    '✕\n' +
+    'Emoji search\n' +
+    'Results\n' +
+    '📎\n' +
+    '🩹\n' +
+    '🖇️\n' +
+    '🎗️\n' +
+    '📌\n' +
+    '🎀\n' +
+    '🪑\n' +
+    '🪢\n' +
+    '🩼\n' +
+    '🫵\n' +
+    '👥\n' +
+    '🧦\n' +
+    '🖐️\n' +
+    '🚧\n' +
+    '🤕\n' +
+    '🚩\n' +
+    '👝\n' +
+    '🫱\n' +
+    '🤲\n' +
+    '🔗'
+} null
+rejected {
+  active: 'BUTTON',
+  search: 101.671875,
+  nav: 78,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '⌘K\n' +
+    '✕\n' +
+    'Emoji search\n' +
+    'Results\n' +
+    '📎\n' +
+    '🩹\n' +
+    '🖇️\n' +
+    '🎗️\n' +
+    '📌\n' +
+    '🎀\n' +
+    '🪑\n' +
+    '🪢\n' +
+    '🩼\n' +
+    '🫵\n' +
+    '👥\n' +
+    '🧦\n' +
+    '🖐️\n' +
+    '🚧\n' +
+    '🤕\n' +
+    '🚩\n' +
+    '👝\n' +
+    '🫱\n' +
+    '🤲\n' +
+    '🔗\n' +
+    'Copied paperclip 📎'
+}
+clear {
+  active: 'BODY',
+  search: 488.671875,
+  nav: 78,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '⌘K\n' +
+    '✕\n' +
+    'shout\n' +
+    'attach\n' +
+    'copy\n' +
+    'celebrate\n' +
+    'secure\n' +
+    'awkward silence\n' +
+    'Emoji search'
+}
+typed after clear
+true {
+  active: 'INPUT',
+  search: 481.578125,
+  nav: 119,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '✕\n' +
+    'shout\n' +
+    'attach\n' +
+    'copy\n' +
+    'celebrate\n' +
+    'secure\n' +
+    'awkward silence\n' +
+    'Emoji search'
+}
+typing {
+  active: 'INPUT',
+  search: 142.578125,
+  nav: 119,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '✕\n' +
+    'Searching…\n' +
+    'Emoji search\n' +
+    'Results\n' +
+    'Loading...'
+}
+elapsed 3735 {
+  active: 'INPUT',
+  search: 142.578125,
+  nav: 119,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '✕\n' +
+    'Emoji search\n' +
+    'Results\n' +
+    '📎\n' +
+    '🩹\n' +
+    '🖇️\n' +
+    '🎗️\n' +
+    '📌\n' +
+    '🎀\n' +
+    '🪑\n' +
+    '🪢\n' +
+    '🩼\n' +
+    '🫵\n' +
+    '👥\n' +
+    '🧦\n' +
+    '🖐️\n' +
+    '🚧\n' +
+    '🤕\n' +
+    '🚩\n' +
+    '👝\n' +
+    '🫱\n' +
+    '🤲\n' +
+    '🔗'
+}
+short {
+  active: 'INPUT',
+  search: 142.578125,
+  nav: 119,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '✕\n' +
+    'Emoji search\n' +
+    'Results\n' +
+    '📎\n' +
+    '🩹\n' +
+    '🖇️\n' +
+    '🎗️\n' +
+    '📌\n' +
+    '🎀\n' +
+    '🪑\n' +
+    '🪢\n' +
+    '🩼\n' +
+    '🫵\n' +
+    '👥\n' +
+    '🧦\n' +
+    '🖐️\n' +
+    '🚧\n' +
+    '🤕\n' +
+    '🚩\n' +
+    '👝\n' +
+    '🫱\n' +
+    '🤲\n' +
+    '🔗'
+}
+tap {
+  active: 'BUTTON',
+  search: 142.578125,
+  nav: 119,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '✕\n' +
+    'Emoji search\n' +
+    'Results\n' +
+    '📎\n' +
+    '🩹\n' +
+    '🖇️\n' +
+    '🎗️\n' +
+    '📌\n' +
+    '🎀\n' +
+    '🪑\n' +
+    '🪢\n' +
+    '🩼\n' +
+    '🫵\n' +
+    '👥\n' +
+    '🧦\n' +
+    '🖐️\n' +
+    '🚧\n' +
+    '🤕\n' +
+    '🚩\n' +
+    '👝\n' +
+    '🫱\n' +
+    '🤲\n' +
+    '🔗\n' +
+    'Copied paperclip 📎'
+}
+clear {
+  active: 'BODY',
+  search: 142.578125,
+  nav: 119,
+  text: '🔎\n' +
+    'FetchMoji\n' +
+    'Emojis\n' +
+    'About\n' +
+    '🔎\n' +
+    'Search\n' +
+    '✕\n' +
+    'shout\n' +
+    'attach\n' +
+    'copy\n' +
+    'celebrate\n' +
+    'secure\n' +
+    'awkward silence\n' +
+    'Emoji search\n' +
+    'Recently used\n' +
+    '📎\n' +
+    'Copied paperclip 📎'
+}
+typed after clear
+blocked data 🔎
+FetchMoji
+Emojis
+About
+🔎
+Search
+⌘K
+✕
+Emoji search
+Results
+
+Search failed. Reload the page and try again.

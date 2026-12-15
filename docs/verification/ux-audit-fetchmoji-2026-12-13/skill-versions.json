@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-14T00:02:34.646Z",
+  "wrapper": {
+    "skillSha256": "b81d434ceb743a37ae7dcc9c1336c3102e38fcf978a09e875c8a80b797bcca02",
+    "referencesIntegrity": "sha256-uULXj6ze9BMAEh/ufIpWEuolIEoCprV5z0gr1ngjoz4=",
+    "scriptsIntegrity": "sha256-pXU1WV2W3aDJvM/MLbqPhH8u7kbTSYZ9nObGXpeP62o="
+  },
+  "lockSha256": "5d9c4326a2af66d1c6f3f6111cfa8031770ab02430f7f5c24a534a8c5205f0cf",
+  "manager": "https://codeload.github.com/luisalima/skills-lock/tar.gz/4e37719a163b6022d4a2828850567421f9de7825",
+  "status": "installed-content-verified",
+  "skills": [
+    {
+      "name": "a11y",
+      "source": "addyosmani/web-quality-skills",
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "path": "skills/accessibility",
+      "integrity": "sha256-qMiDPllFTw2Y67U7AxFuQfp9xrSNdOCB+qCegaiz9X4=",
+      "entrypoint": "sam-ux-audit/.runtime/skills/a11y/SKILL.md"
+    },
+    {
+      "name": "core-web-vitals",
+      "source": "addyosmani/web-quality-skills",
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "path": "skills/core-web-vitals",
+      "integrity": "sha256-jDudK46ldtnZNRlaMixb5w/wCgqASTCZIGDmRyWgaDk=",
+      "entrypoint": "sam-ux-audit/.runtime/skills/core-web-vitals/SKILL.md"
+    },
+    {
+      "name": "hig",
+      "source": "dickwu/apple-design-skill",
+      "commit": "ff4ebddf0488598723a82bfdce1afb04de0b1c44",
+      "path": ".",
+      "integrity": "sha256-y25KRFvoE042GMawkA21UxQ/vagcDtLm30FJQsoyhWo=",
+      "entrypoint": "sam-ux-audit/.runtime/skills/hig/SKILL.md"
+    },
+    {
+      "name": "motion",
+      "source": "emilkowalski/skills",
+      "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
+      "path": "skills/review-animations",
+      "integrity": "sha256-MfPG3SjZ4R0xpm6gQGUM98I8WZpLuo0KXzMuEs9BEP4=",
+      "entrypoint": "sam-ux-audit/.runtime/skills/motion/SKILL.md"
+    },
+    {
+      "name": "performance",
+      "source": "addyosmani/web-quality-skills",
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "path": "skills/performance",
+      "integrity": "sha256-hOtmGLxt/XAdQvqonF2Vcf32nnwAy4MZc2zcXjzP9hw=",
+      "entrypoint": "sam-ux-audit/.runtime/skills/performance/SKILL.md"
+    }
+  ]
+}
