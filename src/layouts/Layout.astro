@@ -8,7 +8,6 @@ import {
 	normalizePath,
 } from '../lib/siteMeta';
 
-const cornerPreview = import.meta.env.DEV || import.meta.env.PUBLIC_CORNER_PREVIEW === 'true';
 const pathname = Astro.url.pathname;
 const isHomePage = pathname === '/';
 const primaryNavLinks = [
@@ -61,7 +60,7 @@ const alternates = (props.alternates ?? []).map(
 );
 ---
 <!doctype html>
-<html data-corner-profile={cornerPreview ? 'local' : undefined} lang={props.lang ?? 'en'} class="dark">
+<html data-corner-profile="continuous" lang={props.lang ?? 'en'} class="dark">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

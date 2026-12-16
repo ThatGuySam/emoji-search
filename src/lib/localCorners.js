@@ -2,7 +2,7 @@ import { adaptiveRectangle } from '../../tools/corners/geometry.mjs'
 import policy from '../../corners.config.json'
 
 export function installLocalCorners() {
-  if (document.documentElement.dataset.cornerProfile !== 'local') return
+  if (document.documentElement.dataset.cornerProfile !== 'continuous') return
   const selector = '[data-slot="input"], [data-slot="button"]:not(.rounded-full)'
   const observed = new Set()
   const observer = new ResizeObserver((entries) => {

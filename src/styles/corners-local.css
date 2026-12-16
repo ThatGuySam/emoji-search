@@ -1,5 +1,5 @@
-/* Local-only house profile, selected in Roof Neighbor. */
-html[data-corner-profile='local'] :is(
+/* Continuous corners with rounded fallbacks. */
+html[data-corner-profile='continuous'] :is(
   [data-emoji-tooltip],
   [data-slot='button'],
   [data-slot='input'],
@@ -14,15 +14,15 @@ html[data-corner-profile='local'] :is(
   corner-shape: var(--fetchmoji-corner-rectangle);
 }
 
-html[data-corner-profile='local'] :is([data-slot='input'], [data-slot='button']) {
+html[data-corner-profile='continuous'] :is([data-slot='input'], [data-slot='button']) {
   border-radius: var(--fetchmoji-measured-radius, min(var(--fetchmoji-radius-rectangle), 24px));
 }
 
-html[data-corner-profile='local'] [data-emoji-tooltip] {
-  border-radius: 25%;
+html[data-corner-profile='continuous'] [data-emoji-tooltip] {
+  border-radius: 25%; corner-shape: squircle;
 }
 
-html[data-corner-profile='local'] :is(
+html[data-corner-profile='continuous'] :is(
   [data-slot='button'].rounded-full,
   .site-top-nav__inner,
   .site-top-nav__brand,
@@ -34,14 +34,14 @@ html[data-corner-profile='local'] :is(
 }
 
 @supports (corner-shape: squircle) {
-  html[data-corner-profile='local'] [data-emoji-tooltip] {
+  html[data-corner-profile='continuous'] [data-emoji-tooltip] {
     border-radius: var(--fetchmoji-radius-square);
     corner-shape: var(--fetchmoji-corner-square);
   }
 }
 
 @media (max-width: 768px) {
-  html[data-corner-profile='local'] .site-top-nav__inner {
+  html[data-corner-profile='continuous'] .site-top-nav__inner {
     border-radius: 24px;
     corner-shape: var(--fetchmoji-corner-rectangle);
   }

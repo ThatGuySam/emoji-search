@@ -28,8 +28,7 @@
     "deploy": "pnpm seed && pnpm fast-deploy",
     "test:browser": "vitest",
     "corners": "node tools/corners/cli.mjs",
-    "corners:fix": "node tools/corners/cli.mjs --write",
-    "build:corners": "PUBLIC_CORNER_PREVIEW=true astro build"
+    "corners:fix": "node tools/corners/cli.mjs --write"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.3",
