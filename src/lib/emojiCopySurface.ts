@@ -8,7 +8,11 @@ const ROOT_SELECTOR = '[data-emoji-copy-root]'
 const BUTTON_SELECTOR = '[data-copy-emoji]'
 const TOAST_SELECTOR = '[data-emoji-copy-toast]'
 
-function bindRoot(root: HTMLElement) {
+type CopyRoot = HTMLElement & {
+  pendingCopy?: { button: HTMLElement; copied?: boolean }
+}
+
+function bindRoot(root: CopyRoot) {
   if (root.dataset.copyBound === 'true') {
     return
   }
@@ -21,19 +25,8 @@ function bindRoot(root: HTMLElement) {
   let toastTimer: number | null = null
 
   let attempt = 0
-  root.addEventListener('click', async (event) => {
-    const target = event.target
-    if (!(target instanceof HTMLElement)) {
-      return
-    }
-
-    const button = target.closest<HTMLElement>(
-      BUTTON_SELECTOR,
-    )
-    if (!button || !root.contains(button)) {
-      return
-    }
-
+  const copy = async (button: HTMLElement, earlyResult?: boolean) => {
+    delete root.pendingCopy
     const char = button.dataset.copyEmoji ?? ''
     const name = button.dataset.copyName ?? 'emoji'
     if (!char) {
@@ -41,7 +34,7 @@ function bindRoot(root: HTMLElement) {
     }
 
     const id = ++attempt
-    const copied = await copyEmojiToClipboard(char)
+    const copied = earlyResult ?? await copyEmojiToClipboard(char)
 
     if (id !== attempt) return
     if (copied) {
@@ -84,6 +77,29 @@ function bindRoot(root: HTMLElement) {
     toastTimer = window.setTimeout(() => {
       toast.dataset.active = 'false'
     }, 1200)
+  }
+
+  const finishEarlyCopy = () => {
+    const pending = root.pendingCopy
+    if (pending?.copied !== undefined) void copy(pending.button, pending.copied)
+  }
+  root.addEventListener('early-copy', finishEarlyCopy)
+  finishEarlyCopy()
+
+  root.addEventListener('click', (event) => {
+    const target = event.target
+    if (!(target instanceof HTMLElement)) {
+      return
+    }
+
+    const button = target.closest<HTMLElement>(
+      BUTTON_SELECTOR,
+    )
+    if (!button || !root.contains(button)) {
+      return
+    }
+
+    void copy(button)
   })
 }
 

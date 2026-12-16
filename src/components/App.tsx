@@ -343,20 +343,25 @@ function useEmojiSearch(options: {
       createWorker: () => new OptimusWorker(),
     };
 
-    // Create core instance
-    const core = new EmojiSearchCore({
-      deps,
-      onStateChange: () => {
-        if (cancelled) return;
-        // Sync core state to React state
-        setState((prev) => ({
-          ...prev,
-          matched: core.matched,
-          isSearching: core.isSearching,
-          searchError: core.errorMessage,
-        }));
-      },
-    });
+    // Some embedded browsers block worker creation entirely.
+    let core: EmojiSearchCore;
+    try {
+      core = new EmojiSearchCore({
+        deps,
+        onStateChange: () => {
+          if (cancelled) return;
+          setState((prev) => ({
+            ...prev,
+            matched: core.matched,
+            isSearching: core.isSearching,
+            searchError: core.errorMessage,
+          }));
+        },
+      });
+    } catch {
+      setState(prev => ({ ...prev, isSearching: false, searchError: "Worker unavailable" }));
+      return;
+    }
     coreRef.current = core;
 
     // Initialize (loads DB + preloads model)

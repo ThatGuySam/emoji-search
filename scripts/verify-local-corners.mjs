@@ -30,7 +30,7 @@ try {
   const shape = await tiles.first().evaluate(el => ({shape:getComputedStyle(el).cornerShape,radius:getComputedStyle(el).borderRadius,box:el.getBoundingClientRect().toJSON()}))
   assert.match(shape.shape,/2\.3219/)
   assert.equal(shape.radius,'50%')
-  assert(shape.box.height < 60)
+  assert(Math.abs(shape.box.height - shape.box.width) < 1)
   const input = page.locator('input[type="search"]')
   assert.equal(await input.evaluate(el=>getComputedStyle(el).cornerShape),'superellipse(1.3)')
   const chip = page.getByRole('button',{name:'shout',exact:true})

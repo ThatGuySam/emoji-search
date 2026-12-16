@@ -199,6 +199,7 @@ function SearchHeader(props: {
     // Keystrokes typed into the server-rendered input
     // before hydration would otherwise be dropped.
     const typedBeforeHydration = inputRef.current.value
+    document.dispatchEvent(new Event("fetchmoji:search-ready"))
     if (typedBeforeHydration && !query) {
       onChange(typedBeforeHydration)
     }
@@ -246,6 +247,7 @@ function SearchHeader(props: {
         {chips.map((chip) => (
           <Button
             key={chip}
+            data-search-chip={chip}
             size="sm"
             variant="outline"
             className="rounded-full [corner-shape:round]"

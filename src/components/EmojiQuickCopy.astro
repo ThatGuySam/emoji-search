@@ -20,7 +20,7 @@ const items = [...new Set(emojis)].map((emoji) => ({
 ---
 
 <section
-	class="corner-rectangle rounded-[2rem] border border-border bg-card/95 p-4 shadow-[0_18px_60px_rgba(0,0,0,0.2)]"
+	class="corner-rectangle rounded-[2rem] border border-border bg-card/95 p-4 shadow-[0_18px_60px_rgba(0,0,0,0.2)] [corner-shape:squircle]"
 	data-emoji-copy-root
 >
 	<div class="space-y-3">
@@ -29,12 +29,12 @@ const items = [...new Set(emojis)].map((emoji) => ({
 			<p class="text-sm text-muted-foreground">{description}</p>
 		</div>
 
-		<div class="grid grid-cols-3 gap-3 sm:grid-cols-5">
+		<div class="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-3">
 			{
 				items.map((item) => (
 					<button
 						type="button"
-						class="flex min-h-20 items-center justify-center rounded-[1.35rem] border border-border bg-secondary/80 text-[clamp(2rem,9vw,3rem)] leading-none shadow-sm transition hover:border-primary/40 hover:bg-secondary active:scale-[0.98]"
+						class="flex aspect-square w-full min-w-0 items-center justify-center rounded-[1.35rem] border border-border bg-secondary/80 text-[clamp(2rem,9vw,3rem)] leading-none shadow-sm transition hover:border-primary/40 hover:bg-secondary active:scale-[0.98] [corner-shape:squircle]"
 						data-copy-emoji={item.emoji}
 						data-copy-name={item.name}
 						data-emoji-tooltip={item.name}
@@ -55,6 +55,37 @@ const items = [...new Set(emojis)].map((emoji) => ({
 		aria-live="polite"
 		aria-atomic="true"
 	></div>
+	<script is:inline>
+		// Clipboard access must start during the click, even before modules load.
+		(() => {
+			const root = document.currentScript.closest('[data-emoji-copy-root]')
+			const toast = root.querySelector('[data-emoji-copy-toast]')
+			root.addEventListener('click', async event => {
+				if (root.dataset.copyBound) return
+				const button = event.target.closest('[data-copy-emoji]')
+				if (!button) return
+				const char = button.dataset.copyEmoji
+				const pending = { button }
+				root.pendingCopy = pending
+				try {
+					await navigator.clipboard.writeText(char)
+					pending.copied = true
+				} catch {
+					pending.copied = false
+				}
+				if (root.pendingCopy !== pending) return
+				if (root.dataset.copyBound) {
+					root.dispatchEvent(new Event('early-copy'))
+					return
+				}
+				toast.textContent = pending.copied ? 'Copied ' + char : 'Couldn’t copy. Tap again to retry.'
+				toast.dataset.active = 'true'
+				setTimeout(() => {
+					if (root.pendingCopy === pending) toast.dataset.active = 'false'
+				}, 1800)
+			})
+		})()
+	</script>
 </section>
 
 <script>
@@ -72,7 +103,7 @@ const items = [...new Set(emojis)].map((emoji) => ({
 		bottom: calc(env(safe-area-inset-bottom) + 16px);
 		transform: translate(-50%, 8px);
 		padding: 0.8rem 1rem;
-		border-radius: 1rem;
+		border-radius: 1rem; corner-shape: squircle;
 		border: 1px solid color-mix(in oklch, var(--color-border) 90%, transparent);
 		background: color-mix(in oklch, var(--color-background) 94%, transparent);
 		box-shadow: 0 16px 40px color-mix(in oklch, black 26%, transparent);

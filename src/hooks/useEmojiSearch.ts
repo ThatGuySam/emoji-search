@@ -122,6 +122,15 @@ export class EmojiSearchCore {
     typeof setTimeout
   > | null = null
   private latestRequestId = 0
+  private workerFailed = false
+
+  private handleWorkerError = () => {
+    this.workerFailed = true
+    this.modelReady = false
+    this.isSearching = false
+    this.errorMessage = SEARCH_LOAD_ERROR
+    this.onStateChange()
+  }
 
   constructor(options: {
     deps: EmojiSearchDeps
@@ -131,6 +140,7 @@ export class EmojiSearchCore {
     this.onStateChange = options.onStateChange
     this.worker = options.deps.createWorker()
 
+    this.worker.addEventListener('error', this.handleWorkerError)
     // Setup worker message handler
     this.worker.addEventListener(
       'message',
@@ -275,6 +285,12 @@ export class EmojiSearchCore {
       return
     }
 
+    if (this.workerFailed || this.errorMessage === DB_LOAD_ERROR) {
+      this.isSearching = false
+      this.onStateChange()
+      return
+    }
+
     // Show searching state immediately for UX
     this.isSearching = true
     this.onStateChange()
@@ -304,6 +320,7 @@ export class EmojiSearchCore {
       this.debounceTimer = null
     }
 
+    this.worker.removeEventListener('error', this.handleWorkerError)
     this.worker.removeEventListener(
       'message',
       this.handleWorkerMessage

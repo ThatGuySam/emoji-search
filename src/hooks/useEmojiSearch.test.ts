@@ -96,6 +96,19 @@ function createMockDeps(options: {
 
 describe('EmojiSearchCore', () => {
   describe('initialization', () => {
+    it('keeps retry available if the worker script fails before the first query', async () => {
+      const { deps, mockWorker } = createMockDeps()
+      const core = new EmojiSearchCore({ deps, onStateChange: () => {} })
+      await core.initialize()
+      const listener = mockWorker.addEventListener.mock.calls.find(([type]) => type === 'error')
+      expect(listener).toBeDefined()
+      listener?.[1]({ data: null })
+      core.classify('attach')
+      expect(core.isSearching).toBe(false)
+      expect(core.errorMessage).toMatch(/failed to load/)
+      core.destroy()
+    })
+
     it('starts with correct initial state', () => {
       const { deps } = createMockDeps()
       const stateChanges: unknown[] = []
